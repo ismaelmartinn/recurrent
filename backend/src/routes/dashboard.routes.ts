@@ -13,8 +13,6 @@ router.get("/", async (req: Request, res: Response) => {
   // Obtener token de la cookie
   try {
     const token = req.cookies?.recurrent;
-    console.log("Cookies:", req.cookies);
-    console.log("Token:", req.cookies?.recurrent);
     if (!token) {
       return res.status(401).json({ error: "No hay sesión activa" });
     }

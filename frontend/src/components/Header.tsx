@@ -8,7 +8,7 @@ export default function Header() {
   const loading = useUserLoading();
   const user = useUser();
 
-  if (loading) return <span>Cargando...</span>;
+  if (loading) return console.log("Loading...");
   // if (!user) return navigate("/auth/login"); añadir a la ruta dashboard
   async function handleLogout() {
     try {
@@ -31,43 +31,46 @@ export default function Header() {
   }
 
   return (
-    <header className="flex justify-around items-center  py-2 border-b border-b-[#737373f2] bg-zinc-200">
-      <nav className="flex gap-10">
+    <header className="flex justify-around items-center  py-2 sticky top-0 backdrop-blur border-b border-border bg-bg/80 z-50">
+      <nav className="flex flex-row gap-10">
         <div className="header__brand">
-          <span>Recurrent</span>
+          <img
+            src="/logo-horizontal.svg"
+            alt="Recurrent Logo"
+            className="h-8"
+          />
         </div>
         <ul className="flex flex-row gap-8">
           <li>
             <Link to="/">Inicio</Link>
           </li>
           <li>
+            <Link to="#funciona">Cómo funciona</Link>
+          </li>
+          <li>
             <Link to="/dashboard">Características</Link>
-          </li>
-          <li>
-            <Link to="/dashboard">Cómo funciona</Link>
-          </li>
-          <li>
-            <Link to="/dashboard">Precios</Link>
           </li>
         </ul>
       </nav>
       <div className="header__acount flex gap-4">
         {!user && (
           <div className="flex gap-4">
-            <Link to="/auth/login" className="btn btn-outline">
+            <Link to="/auth/login" className="btn btn--outline">
               Iniciar Sesión
             </Link>
-            <Link to="/auth/register" className="btn btn-primary">
-              Registarse
+            <Link to="/auth/register" className="btn btn--primary">
+              Crear cuenta
             </Link>
           </div>
         )}
         {user && (
-          <div>
-            <Link to="/dashboard" className="btn btn-primary">
+          <div className="flex gap-4">
+            <Link to="/dashboard" className="btn btn--primary">
               Dashboard
             </Link>
-            <button onClick={handleLogout}>Logout</button>
+            <button onClick={handleLogout} className="btn btn--outline">
+              Logout
+            </button>
           </div>
         )}
       </div>

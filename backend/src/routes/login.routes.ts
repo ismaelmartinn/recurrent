@@ -5,6 +5,16 @@ import bcrypt from "bcrypt";
 import { prisma } from "../lib/prisma.js";
 import { generateToken } from "../services/token.service.js";
 import jwt from "jsonwebtoken";
+const INVALID = { error: "Email o contraseña incorrectos" };
+const DUMMY_HASH =
+  "$2b$10$CwTycUXWue0Thq9StjUM0uJ8DJ9kFh2Q8yP8cJmL2C8Ql8C5bqJ1e";
+
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax" as const,
+  path: "/",
+};
 
 // Endpoint para logear usuario
 router.post("/login", async (req: Request, res: Response) => {
@@ -17,47 +27,37 @@ router.post("/login", async (req: Request, res: Response) => {
         .json({ error: "Los campos email y contraseña son obligatorios." });
     }
 
+    let userEmail = email.trim().toLowerCase();
+
     const user = await prisma.user.findUnique({
       where: {
-        email: email,
+        email: userEmail,
       },
       select: {
         id: true,
         username: true,
         email: true,
-        name: false,
         passwordHash: true,
         isDemo: true,
       },
     });
 
-    if (!user) {
-      return res.status(401).json({ error: "El usuario no existe" });
-    }
+    const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
 
-    const returnUser = {
+    if (!user || !ok) return res.status(401).json(INVALID);
+
+    let token = generateToken({ userId: user.id });
+
+    res.cookie("recurrent", token, {
+      ...cookieOptions,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+    return res.status(200).json({
       id: user.id,
       username: user.username,
       email: user.email,
       isDemo: user.isDemo,
-    };
-
-    const comparedPasswords = await bcrypt.compare(password, user.passwordHash);
-
-    if (comparedPasswords) {
-      let token = generateToken({ userId: user.id });
-
-      res.cookie("recurrent", token, {
-        httpOnly: true,
-        secure: false,
-        sameSite: "lax",
-        path: "/",
-        maxAge: 7 * 24 * 60 * 60 * 1000,
-      });
-      res.status(200).json(returnUser);
-    } else {
-      return res.status(401).json({ error: "La contraseña no coincide" });
-    }
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al acceder el usuario" });
