@@ -1,52 +1,65 @@
 import { Link } from "react-router";
+
+const enlacesProducto = [
+  { texto: "Características", href: "/#caracteristicas" },
+  { texto: "Cómo funciona", href: "/#funciona" },
+];
+
+const enlacesLegal = [{ texto: "Privacidad", href: "/privacidad" }];
+
+const claseEnlace = "text-fg-muted transition-colors hover:text-fg";
+
 export default function Footer() {
   return (
-    <footer>
-      <section className="principal grid grid-cols-3">
-        <div className="brand-info">
-          <article className="brand">
-            <div className="brand-app flex flex-row">
-              <img src="" alt="" />
-              <span>Recurrent</span>
-            </div>
-          </article>
-          <div className="social-links"></div>
+    <footer className="border-t border-border py-16">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="flex flex-col gap-3">
+          <img src="/logo-horizontal.svg" alt="Recurrent" className="w-36" />
+          <p className="max-w-xs text-pretty text-fg-muted">
+            Controla todas tus suscripciones en un solo sitio. Un proyecto de
+            portfolio de{" "}
+            <a
+              href="https://ismartin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-fg"
+            >
+              Ismael Martín
+            </a>
+          </p>
         </div>
-        <div className="politicas">
-          <h3>Politicas</h3>
-          <ul>
+
+        <div>
+          <h3 className="mb-4 font-bold">Producto</h3>
+          <ul className="flex flex-col gap-3">
+            {enlacesProducto.map((enlace) => (
+              <li key={enlace.texto}>
+                <a href={enlace.href} className={claseEnlace}>
+                  {enlace.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="mb-4 font-bold">Legal</h3>
+          <ul className="flex flex-col gap-3">
+            {enlacesLegal.map((enlace) => (
+              <li key={enlace.texto}>
+                <Link to={enlace.href} className={claseEnlace}>
+                  {enlace.texto}
+                </Link>
+              </li>
+            ))}
             <li>
-              <Link to="/">Politica de privacidad</Link>
-            </li>
-            <li>
-              <Link to="/">Aviso legal</Link>
-            </li>
-            <li>
-              <Link to="/">Terminos y Condiciones</Link>
-            </li>
-            <li>
-              <Link to="/">Politica de privacidad</Link>
+              <a href="mailto:recurrent@ismartin.com" className={claseEnlace}>
+                recurrent@ismartin.com
+              </a>
             </li>
           </ul>
         </div>
-        <div className="enlaces">
-          <h3>Enlaces</h3>
-          <ul>
-            <li>
-              <Link to="/">Enlace 1</Link>
-            </li>
-            <li>
-              <Link to="/">Enlace 2</Link>
-            </li>
-            <li>
-              <Link to="/">Enlace 3</Link>
-            </li>
-            <li>
-              <Link to="/">Enlace 4</Link>
-            </li>
-          </ul>
-        </div>
-      </section>
+      </div>
     </footer>
   );
 }
