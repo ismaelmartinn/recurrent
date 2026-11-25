@@ -23,7 +23,7 @@ const pasos = [
 
 export default function ComoFunciona() {
   return (
-    <section id="funciona" className="scroll-mt-20 py-20">
+    <section id="funciona" className="py-20 scroll-mt-14">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="max-w-lg text-4xl font-bold tracking-tight">

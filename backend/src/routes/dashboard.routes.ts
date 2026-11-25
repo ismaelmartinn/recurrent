@@ -40,12 +40,22 @@ router.get("/", async (req: Request, res: Response) => {
         name: false,
         passwordHash: false,
         isDemo: true,
+        email: true,
+        _count: {
+          select: { suscripciones: { where: { activo: true } } },
+        },
       },
     });
     if (!user) {
       return res.status(404).json({ error: "Usuario no encontrado" });
     }
-    res.status(200).json(user);
+    res.status(200).json({
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      isDemo: user.isDemo,
+      numSuscripciones: user._count.suscripciones,
+    });
   } catch (error) {
     if (error instanceof jwt.TokenExpiredError) {
       return res.status(401).json({ error: "Token expirado" });

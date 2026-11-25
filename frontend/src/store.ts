@@ -5,7 +5,9 @@ const API = "http://localhost:3000";
 interface User {
   id: number;
   username: string;
+  email: string;
   isDemo: boolean;
+  numSuscripciones: number;
 }
 
 interface UserStore {

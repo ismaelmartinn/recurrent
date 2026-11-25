@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 export default function Hero() {
   return (
-    <section className="hero py-24" id="funciona">
+    <section className="hero py-24">
       <div className="mx-auto max-w-7xl px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
         <section className="info flex flex-col justify-center">
           <h1 className="text-5xl font-bold text-balance">
@@ -17,7 +17,9 @@ export default function Hero() {
               Empieza gratis
               <ArrowUpRight className="ml-2" size={16} />
             </button>
-            <button className="btn btn--outline">Ver cómo funciona</button>
+            <a className="btn btn--outline" href="/#funciona">
+              Ver cómo funciona
+            </a>
           </div>
         </section>
         <img
