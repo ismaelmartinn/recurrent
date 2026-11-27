@@ -80,11 +80,11 @@ export default function Header() {
                   Mi panel
                 </Link>
                 <button
-                  className="btn btn--outline flex"
+                  className="btn btn--outline flex max-w-45"
                   popoverTarget="menu-cuenta"
                 >
                   <div className="user_img bg-black w-6 h-6 rounded-full"></div>
-                  {user.username}
+                  <span className="min-w-0 truncate">{user.username}</span>
                 </button>
               </div>
             )}
@@ -137,7 +137,7 @@ export default function Header() {
         <div className="h-px w-full bg-black/30 my-2"></div>
         <button
           onClick={handleLogout}
-          className="flex flex-row gap-2 hover:text-red-600 p-2 text-danger duration-500 ease-in-out"
+          className="flex flex-row gap-2 hover:text-red-600 p-2 text-danger duration-500 ease-in-out cursor-pointer"
         >
           <LogOut className="size-6" />
           Cerrar sesión

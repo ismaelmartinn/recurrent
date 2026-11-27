@@ -1,7 +1,10 @@
 import { useUserActions } from "../../store";
 import { useNavigate } from "react-router";
 import { Link } from "react-router";
+import { useState } from "react";
+import { CircleExclamationPoint } from "lucide-react";
 export default function Login() {
+  const [error, setError] = useState("");
   let navigate = useNavigate();
   const { setUser } = useUserActions();
   async function handleLogin(event: any) {
@@ -16,6 +19,25 @@ export default function Login() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+
+      if (!response.ok) {
+        switch (response.status) {
+          case 400:
+            setError("Escribe tu email y tu contraseña.");
+
+            break;
+          case 401:
+            setError("Email o contraseña incorrectos.");
+            break;
+          case 429:
+            setError("Demasiados intentos. Espera unos minutos.");
+            break;
+          default:
+            setError("Algo ha fallado en el servidor. Inténtalo de nuevo.");
+            break;
+        }
+        return;
+      }
       const result = await response.json();
       if (response.status == 200) {
         setUser(result);
@@ -23,6 +45,29 @@ export default function Login() {
       }
     } catch (error) {
       console.error("Error:", error);
+      setError("No se pudo conectar con el servidor.");
+    }
+  }
+
+  async function handleDemo() {
+    setError("");
+    try {
+      const response = await fetch("http://localhost:3000/auth/demo", {
+        method: "POST",
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        setError("No se pudo entrar en la demo. Inténtalo de nuevo.");
+        return;
+      }
+
+      const result = await response.json();
+      setUser(result);
+      navigate("/dashboard");
+    } catch (error) {
+      console.error("Error:", error);
+      setError("No se pudo conectar con el servidor.");
     }
   }
 
@@ -46,6 +91,15 @@ export default function Login() {
               Crea una
             </Link>
           </p>
+          {error && (
+            <div
+              role="alert"
+              className="rounded-lg flex gap-2 bg-danger/10 text-danger py-4 px-4 mb-5"
+            >
+              <CircleExclamationPoint />
+              {error}
+            </div>
+          )}
           <form onSubmit={handleLogin} className="gap-4 flex flex-col">
             <fieldset>
               <label htmlFor="email" className="text-sm text-fg">
@@ -55,7 +109,7 @@ export default function Login() {
             </fieldset>
             <fieldset>
               <label htmlFor="password" className="text-sm text-fg">
-                Password
+                Contraseña
               </label>
               <input
                 className="input"
@@ -72,7 +126,11 @@ export default function Login() {
               <p>o</p>
               <div className="linea w-full h-px bg-black/30"></div>
             </div>
-            <button type="submit" className="btn btn--outline">
+            <button
+              onClick={handleDemo}
+              type="button"
+              className="btn btn--outline"
+            >
               Entrar con la cuenta demo
             </button>
             <p className="note text-fg-muted text-center text-sm">

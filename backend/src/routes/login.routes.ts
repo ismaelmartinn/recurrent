@@ -74,4 +74,44 @@ router.post("/logout", (req: Request, res: Response) => {
   return res.status(200).json({ message: "Sesión cerrada" });
 });
 
+// LOgin con user demo
+
+router.post("/demo", async (req: Request, res: Response) => {
+  try {
+    const user = await prisma.user.findFirst({
+      where: {
+        isDemo: true,
+      },
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        passwordHash: true,
+        isDemo: true,
+      },
+    });
+
+    if (!user)
+      return res
+        .status(401)
+        .json({ error: "La cuenta demo no está disponible." });
+
+    let token = generateToken({ userId: user.id });
+
+    res.cookie("recurrent", token, {
+      ...cookieOptions,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+    return res.status(200).json({
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      isDemo: user.isDemo,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al acceder all usuario demo" });
+  }
+});
+
 export default router;

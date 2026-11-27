@@ -13,6 +13,26 @@ router.post("/", async (req: Request, res: Response) => {
   try {
     const { username, name, email, password } = req.body;
 
+    if (
+      typeof username !== "string" ||
+      username.trim().length < 3 ||
+      username.trim().length > 30
+    ) {
+      return res.status(400).json({
+        error: "El nombre de usuario debe tener entre 3 y 30 caracteres.",
+      });
+    }
+
+    if (
+      typeof password !== "string" ||
+      password.trim().length < 3 ||
+      password.trim().length > 30
+    ) {
+      return res.status(400).json({
+        error: "La contraseña debe tener mas 8 caracteres.",
+      });
+    }
+
     const salt = await bcrypt.genSalt(saltRounds);
     const passwordHash = await bcrypt.hash(password, salt);
 
@@ -22,6 +42,13 @@ router.post("/", async (req: Request, res: Response) => {
         username,
         name,
         passwordHash: passwordHash,
+      },
+      select: {
+        id: true,
+        email: true,
+        username: true,
+        isDemo: true,
+        name: true,
       },
     });
 
@@ -34,9 +61,7 @@ router.post("/", async (req: Request, res: Response) => {
       path: "/",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
-    res.status(201).json({
-      message: "Usuario creado correctamente",
-    });
+    res.status(201).json(createdUser);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Error al crear el usuario" });
