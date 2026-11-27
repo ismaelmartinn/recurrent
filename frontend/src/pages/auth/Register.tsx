@@ -9,13 +9,11 @@ export default function REgister() {
   const { setUser } = useUserActions();
   async function handleLogin(event: any) {
     event.preventDefault();
-    const name = event.target.name.value;
     const username = event.target.username.value;
     const email = event.target.email.value;
     const password = event.target.password.value;
     const data = {
       username: username,
-      name: name,
       email: email,
       password: password,
     };
@@ -86,12 +84,6 @@ export default function REgister() {
             </div>
           )}
           <form onSubmit={handleLogin} className="gap-4 flex flex-col">
-            <fieldset>
-              <label htmlFor="name" className="text-sm text-fg">
-                Nombre (opcional)
-              </label>
-              <input className="input" type="text" name="name" id="name" />
-            </fieldset>
             <fieldset>
               <label htmlFor="username" className="text-sm text-fg">
                 Nombre de usuario

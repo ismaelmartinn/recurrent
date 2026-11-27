@@ -11,7 +11,7 @@ const saltRounds = 10;
 // Endpoint para crear usuario
 router.post("/", async (req: Request, res: Response) => {
   try {
-    const { username, name, email, password } = req.body;
+    const { username, email, password } = req.body;
 
     if (
       typeof username !== "string" ||
@@ -40,7 +40,6 @@ router.post("/", async (req: Request, res: Response) => {
       data: {
         email,
         username,
-        name,
         passwordHash: passwordHash,
       },
       select: {
@@ -48,7 +47,6 @@ router.post("/", async (req: Request, res: Response) => {
         email: true,
         username: true,
         isDemo: true,
-        name: true,
       },
     });
 

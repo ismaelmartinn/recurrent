@@ -35,11 +35,16 @@ export const authProtection = async (
       where: {
         id: userId,
       },
+      select: {
+        isDemo: true,
+      },
     });
 
     if (!userExists) {
       return res.status(401).json({ error: "Usuario no encontrado" });
     }
+    req.userId = userId;
+    next();
   } catch (error) {
     if (error instanceof jwt.TokenExpiredError) {
       return res.status(401).json({ error: "Token caducado" });
@@ -48,8 +53,10 @@ export const authProtection = async (
     if (error instanceof jwt.JsonWebTokenError) {
       return res.status(401).json({ error: "Token invalido." });
     }
+    return res
+      .status(500)
+      .json({ error: "Ha ocurrido un fallo inesperado del servidor." });
   }
-  next();
 };
 
 export default authProtection;

@@ -3,7 +3,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
-import DasboardHome from "./pages/dashboard/DasboardHome";
+import DasboardHome from "./pages/dashboard/Dashboard";
 import { useUserActions } from "./store";
 import { useEffect } from "react";
 

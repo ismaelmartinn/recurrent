@@ -5,6 +5,7 @@ import cors from "cors";
 import registerRoute from "./routes/register.routes.js";
 import loginRoute from "./routes/login.routes.js";
 import dashboardRoute from "./routes/dashboard.routes.js";
+import subscriptionRoute from "./routes/subscriptions.routes.js";
 import authMiddleware from "./middlewares/auth.middleware.js";
 import { authProtection } from "./middlewares/auth.middleware.js";
 
@@ -22,6 +23,7 @@ app.use(cookieParser());
 app.use("/auth/register", registerRoute);
 app.use("/auth/", loginRoute);
 app.use("/auth/me", dashboardRoute);
+app.use("/api/subscriptions", subscriptionRoute);
 app.get("/", (req, res) => {
   res.status(200).json({ mensaje: "Backend de recurrent en funcionamiento" });
 });

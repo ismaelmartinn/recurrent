@@ -12,6 +12,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Tiposuscripcion {
+  mensual
+  anual
+}
+
 model User {
   id            Int           @id @default(autoincrement())
   email         String        @unique
@@ -26,10 +31,13 @@ model Subscriptions {
   id            Int           @id @default(autoincrement())
   name          String
   descripcion   String?
-  precio        Decimal       
-  tipo          String
+  precio        Decimal       @db.Decimal(10, 2)
+  tipo          Tiposuscripcion  @default(mensual)
   categoria     String
   activo        Boolean       @default(true)
-  User          User          @relation(fields: [userId], references: [id])
+  fechaInicio   DateTime      @default(now())
+  User          User          @relation(fields: [userId], references: [id], onDelete: Cascade) 
   userId        Int
+  created_at    DateTime      @default(now())
+  @@index([userId])
 }
