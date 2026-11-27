@@ -11,7 +11,7 @@ export default function Header() {
   const user = useUser();
   const menuRef = useRef<HTMLDivElement>(null);
 
-  if (loading) return console.log("Loading...");
+  if (loading) return null;
   // if (!user) return navigate("/auth/login"); añadir a la ruta dashboard
   async function handleLogout() {
     menuRef.current?.hidePopover();
