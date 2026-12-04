@@ -277,3 +277,17 @@
     border-color: var(--border);
   }
 }
+
+:root .rdp-root {
+  --rdp-accent-color: var(--primary);
+  --rdp-accent-background-color: color-mix(
+    in srgb,
+    var(--primary) 20%,
+    transparent
+  );
+  .rdp-selected .rdp-day_button {
+    background: var(--primary);
+    color: #0a0a0a;
+    border: none;
+  }
+}

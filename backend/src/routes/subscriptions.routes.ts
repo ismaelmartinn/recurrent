@@ -10,6 +10,11 @@ const secret = process.env.JWT_SECRET;
 function esCategoria(valor: unknown): valor is Categoria {
   return Object.values(Categoria).includes(valor as Categoria);
 }
+
+router.get("/categorias", authProtection, (req: Request, res: Response) => {
+  return res.json(Object.values(Categoria));
+});
+
 // Obtener subscripcione del usuario
 router.get("/", authProtection, async (req: Request, res: Response) => {
   try {
