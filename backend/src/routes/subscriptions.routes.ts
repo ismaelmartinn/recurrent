@@ -3,9 +3,13 @@ import type { Request, Response } from "express";
 const router: Router = Router();
 import { prisma } from "../lib/prisma.js";
 import authProtection from "../middlewares/auth.middleware.js";
+import { Categoria } from "../generated/prisma/client.js";
 
 const secret = process.env.JWT_SECRET;
 
+function esCategoria(valor: unknown): valor is Categoria {
+  return Object.values(Categoria).includes(valor as Categoria);
+}
 // Obtener subscripcione del usuario
 router.get("/", authProtection, async (req: Request, res: Response) => {
   try {
@@ -90,14 +94,8 @@ router.post("/", authProtection, async (req: Request, res: Response) => {
     }
 
     // Validar categoría de la suscripción
-    if (
-      typeof categoria !== "string" ||
-      categoria.trim().length < 1 ||
-      categoria.trim().length > 40
-    ) {
-      return res.status(400).json({
-        error: "La categoría debe tener entre 1 y 40 caracteres.",
-      });
+    if (categoria != undefined && !esCategoria(categoria)) {
+      return res.status(400).json({ error: "Categoría no válida" });
     }
 
     // Validar descripción de la suscripción

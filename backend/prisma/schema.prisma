@@ -5,7 +5,7 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "./src/generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -15,6 +15,27 @@ datasource db {
 enum Tiposuscripcion {
   mensual
   anual
+}
+
+enum Categoria {
+  streaming
+  musica
+  videojuegos
+  software
+  almacenamiento
+  hosting
+  noticias
+  deportes
+  telefonia
+  seguridad
+  compras
+  comida
+  creadores
+  transporte
+  seguros
+  hogar
+  formacion
+  otros
 }
 
 model User {
@@ -33,7 +54,7 @@ model Subscriptions {
   descripcion   String?
   precio        Decimal       @db.Decimal(10, 2)
   tipo          Tiposuscripcion  @default(mensual)
-  categoria     String
+  categoria     Categoria    @default(otros)  
   activo        Boolean       @default(true)
   fechaInicio   DateTime      @default(now())
   User          User          @relation(fields: [userId], references: [id], onDelete: Cascade) 

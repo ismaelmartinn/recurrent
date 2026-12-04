@@ -37,7 +37,6 @@ router.get("/", async (req: Request, res: Response) => {
       select: {
         id: true,
         username: true,
-        name: false,
         passwordHash: false,
         isDemo: true,
         email: true,
@@ -68,7 +67,7 @@ router.get("/", async (req: Request, res: Response) => {
     if (error instanceof jwt.JsonWebTokenError) {
       return res.status(401).json({ error: "Token inválido" });
     }
-
+    console.error(error);
     return res.status(500).json({ error: "Error interno" });
   }
 });
